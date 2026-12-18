@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIG. 3.1 Site Plan — Be Like Brit Orphanage, Grand Goâve, Haiti</title>
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --paper: #fcfbf7;
+      --ink: #1e242b;
+      --muted: #5b6672;
+      --line: #232a32;
+      --line-soft: #8a949e;
+      --panel: #ffffff;
+      --panel-border: #d8d3c8;
+      --accent: #1d4ed8;
+      --accent-soft: rgba(29, 78, 216, 0.12);
+      --roof: #e8edf2;
+      --roof-bay: #d3dde8;
+      --courtyard: #ffffff;
+      --driveway: #eceae2;
+      --garden: #e5efe0;
+      --garden-stroke: #4c7a44;
+      --tree-fill: rgba(94, 138, 86, 0.22);
+      --tree-stroke: #3c6336;
+      --road: rgba(120, 120, 112, 0.14);
+      --grid: rgba(30, 36, 43, 0.06);
+      --star-fill: rgba(217, 119, 6, 0.18);
+      --star-stroke: #b45309;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    body[data-theme="blueprint"] {
+      --bg: #071322;
+      --paper: #0b1f3a;
+      --ink: #eaf3ff;
+      --muted: #98b4d8;
+      --line: #d6e8ff;
+      --line-soft: #5c84b5;
+      --panel: #0d223d;
+      --panel-border: #1e3f6b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --roof: rgba(56, 189, 248, 0.14);
+      --roof-bay: rgba(56, 189, 248, 0.25);
+      --courtyard: rgba(7, 19, 34, 0.65);
+      --driveway: rgba(148, 197, 255, 0.1);
+      --garden: rgba(52, 211, 153, 0.1);
+      --garden-stroke: #6ee7b7;
+      --tree-fill: rgba(56, 189, 248, 0.08);
+      --tree-stroke: #7dd3fc;
+      --road: rgba(148, 197, 255, 0.08);
+      --grid: rgba(148, 197, 255, 0.1);
+      --star-fill: rgba(251, 191, 36, 0.2);
+      --star-stroke: #fbbf24;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    body[data-theme="sepia"] {
+      --bg: #e7dcc8;
+      --paper: #f3ead7;
+      --ink: #3b2d1f;
+      --muted: #6e5942;
+      --line: #3b2d1f;
+      --line-soft: #8a7359;
+      --panel: #f7f0e2;
+      --panel-border: #cbb89d;
+      --accent: #8c3f1d;
+      --accent-soft: rgba(140, 63, 29, 0.14);
+      --roof: #e3d5bc;
+      --roof-bay: #d4c1a0;
+      --courtyard: #f8f2e6;
+      --driveway: #e5d8c3;
+      --garden: #dedac0;
+      --garden-stroke: #5b6338;
+      --tree-fill: rgba(91, 99, 56, 0.18);
+      --tree-stroke: #4c542d;
+      --road: rgba(94, 75, 56, 0.12);
+      --grid: rgba(59, 45, 31, 0.07);
+      --star-fill: rgba(140, 63, 29, 0.2);
+      --star-stroke: #8c3f1d;
+      --shadow: 0 12px 28px rgba(59, 45, 31, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header / Title Block */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--panel-border);
+      box-shadow: var(--shadow);
+      z-index: 20;
+    }
+
+    .title-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .title-badge {
+      padding: 6px 10px;
+      border: 1.5px solid var(--line);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .title-text h1 {
+      font-size: 17px;
+      letter-spacing: 0.03em;
+      font-weight: 700;
+    }
+
+    .title-text p {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-group {
+      display: inline-flex;
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      background: transparent;
+      border: none;
+      padding: 7px 11px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    button.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-single {
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      background: var(--bg);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      min-height: 0;
+    }
+
+    /* Viewport */
+    .viewport {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg);
+      cursor: grab;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .viewport.dragging {
+      cursor: grabbing;
+    }
+
+    .sheet-stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    svg#sitePlan {
+      width: min(1160px, 96%);
+      height: auto;
+      max-height: 82vh;
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: 6px;
+      box-shadow: var(--shadow);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .viewport-hint {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+
+    .zoom-badge {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--panel);
+      border-left: 1px solid var(--panel-border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+      max-height: calc(100vh - 110px);
+    }
+
+    .card {
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 12px;
+      background: var(--bg);
+    }
+
+    .card h2 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .layer-list {
+      display: grid;
+      gap: 7px;
+    }
+
+    .layer-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .layer-item input {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .zone-list {
+      display: grid;
+      gap: 6px;
+    }
+
+    .zone-btn {
+      text-align: left;
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: var(--panel);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .zone-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--ink);
+    }
+
+    .zone-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .detail-box h3 {
+      font-size: 14px;
+      margin-bottom: 4px;
+      color: var(--accent);
+    }
+
+    .detail-box p {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .detail-meta {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--panel-border);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Interactive SVG styling */
+    .zone-shape {
+      cursor: pointer;
+      transition: filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .zone-shape:hover {
+      filter: brightness(1.06);
+    }
+
+    .layer-hidden {
+      display: none !important;
+    }
+
+    /* Footer */
+    footer {
+      padding: 10px 20px;
+      font-size: 12px;
+      text-align: center;
+      color: var(--muted);
+      background: var(--panel);
+      border-top: 1px solid var(--panel-border);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        border-left: none;
+        border-top: 1px solid var(--panel-border);
+        max-height: none;
+      }
+      .viewport {
+        min-height: 440px;
+      }
+    }
+  </style>
+</head>
+<body data-theme="paper">
+  <div class="app">
+    <header class="topbar">
+      <div class="title-block">
+        <div class="title-badge">FIG. 3.1</div>
+        <div class="title-text">
+          <h1>BE LIKE BRIT ORPHANAGE — SITE PLAN</h1>
+          <p>GRAND GOÂVE, HAITI &nbsp;|&nbsp; UPRIGHT NORTH-UP ARCHITECTURAL RECREATION</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="btn-group" role="group" aria-label="Theme Switcher">
+          <button class="theme-btn active" data-theme="paper">Paper</button>
+          <button class="theme-btn" data-theme="blueprint">Blueprint</button>
+          <button class="theme-btn" data-theme="sepia">Sepia</button>
+        </div>
+
+        <button class="btn-single" id="rotateBtn" title="Rotate drawing 90° clockwise">Rotate: <span id="angleLabel">0°</span></button>
+
+        <div class="btn-group" role="group" aria-label="Zoom Controls">
+          <button id="zoomOutBtn" title="Zoom out">−</button>
+          <button id="resetViewBtn" title="Reset pan and zoom">Reset</button>
+          <button id="zoomInBtn" title="Zoom in">+</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="viewport" id="viewport">
+        <div class="sheet-stage" id="sheetStage">
+          <svg id="sitePlan" viewBox="0 0 1200 840" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Be Like Brit Orphanage Site Plan">
+            <defs>
+              <pattern id="minorGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--grid)" stroke-width="1" />
+              </pattern>
+              <pattern id="majorGrid" width="160" height="160" patternUnits="userSpaceOnUse">
+                <rect width="160" height="160" fill="url(#minorGrid)" />
+                <path d="M 160 0 L 0 0 0 160" fill="none" stroke="var(--grid)" stroke-width="1.8" />
+              </pattern>
+              <pattern id="gardenRows" width="14" height="14" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="7" x2="14" y2="7" stroke="var(--garden-stroke)" stroke-width="0.9" stroke-dasharray="3,2" opacity="0.6" />
+              </pattern>
+            </defs>
+
+            <!-- Outer Drawing Border -->
+            <rect x="18" y="18" width="1164" height="804" fill="none" stroke="var(--line)" stroke-width="2.5" />
+            <rect x="26" y="26" width="1148" height="788" fill="none" stroke="var(--line-soft)" stroke-width="1" />
+
+            <!-- Layer: Grid & Scale Bar -->
+            <g id="layer-grid">
+              <rect x="26" y="26" width="1148" height="788" fill="url(#majorGrid)" />
+            </g>
+
+            <!-- Layer: Property Boundary & Perimeter Road -->
+            <g id="layer-boundary">
+              <!-- Perimeter Road along East & Bottom-Left -->
+              <path d="M 985,36 C 950,95 925,135 900,195 C 885,232 900,265 928,315 C 956,368 948,430 920,510 C 892,590 855,675 815,786"
+                    fill="none" stroke="var(--road)" stroke-width="26" stroke-linecap="round" />
+              <path d="M 985,36 C 950,95 925,135 900,195 C 885,232 900,265 928,315 C 956,368 948,430 920,510 C 892,590 855,675 815,786"
+                    fill="none" stroke="var(--line-soft)" stroke-width="1.2" stroke-dasharray="8,6" />
+
+              <!-- Lower-left approach road -->
+              <path d="M 210,792 L 292,520" fill="none" stroke="var(--road)" stroke-width="18" />
+
+              <!-- Main Irregular Polygonal Property Boundary -->
+              <polygon points="248,255 545,92 848,136 908,210 928,362 842,610 812,732 252,728 242,428"
+                       fill="none" stroke="var(--line)" stroke-width="2.4" stroke-dasharray="16,6,4,6" />
+
+              <!-- Internal dashed zoning line separating North Grove from Compound -->
+              <line x1="244" y1="362" x2="928" y2="394"
+                    stroke="var(--line-soft)" stroke-width="1.8" stroke-dasharray="10,7" />
+
+              <!-- Secondary lower curved path/drainage contour -->
+              <path d="M 262,670 C 370,635 480,625 585,650 C 665,668 745,695 816,728"
+                    fill="none" stroke="var(--line-soft)" stroke-width="1.2" stroke-dasharray="6,5" />
+            </g>
+
+            <!-- Layer: East Garden / Field Plot -->
+            <g id="layer-garden" class="zone-shape" data-zone="garden">
+              <g transform="translate(810, 560) rotate(14)">
+                <rect x="-56" y="-92" width="112" height="184" rx="3"
+                      fill="var(--garden)" stroke="var(--garden-stroke)" stroke-width="1.8" />
+                <rect x="-50" y="-86" width="100" height="172"
+                      fill="url(#gardenRows)" stroke="var(--garden-stroke)" stroke-width="0.9" stroke-dasharray="4,3" />
+                <rect x="-40" y="-76" width="80" height="152"
+                      fill="none" stroke="var(--garden-stroke)" stroke-width="0.8" />
+              </g>
+            </g>
+
+            <!-- Layer: Driveway, Turnaround & West Parking Apron -->
+            <g id="layer-driveway" class="zone-shape" data-zone="driveway">
+              <!-- West rectangular parking / service apron -->
+              <rect x="358" y="422" width="82" height="145" rx="2"
+                    fill="var(--driveway)" stroke="var(--line)" stroke-width="1.6" />
+
+              <!-- Curved entrance driveway from bottom-left road up to building front -->
+              <path d="M 255,726 L 315,595 C 334,560 350,552 385,552 L 420,552 L 420,567 L 598,567 L 598,588 L 368,588 C 344,588 332,598 320,624 L 278,726 Z"
+                    fill="var(--driveway)" stroke="var(--line)" stroke-width="1.6" />
+
+              <!-- Triangular landscaped traffic island -->
+              <polygon points="392,580 422,554 446,580"
+                       fill="var(--paper)" stroke="var(--line)" stroke-width="1.3" />
+              <line x1="408" y1="572" x2="432" y2="572" stroke="var(--tree-stroke)" stroke-width="1.2" />
+            </g>
+
+            <!-- Layer: North-West Outbuildings -->
+            <g id="layer-outbuildings" class="zone-shape" data-zone="northgrove">
+              <rect x="304" y="88" width="44" height="28" fill="var(--roof)" stroke="var(--line)" stroke-width="1.5" transform="rotate(-24 326 102)" />
+              <rect x="358" y="68" width="38" height="22" fill="var(--roof)" stroke="var(--line)" stroke-width="1.5" transform="rotate(-14 377 79)" />
+              <rect x="408" y="54" width="36" height="24" fill="var(--roof)" stroke="var(--line)" stroke-width="1.5" transform="rotate(-8 426 66)" />
+            </g>
+
+            <!-- Layer: Main Be Like Brit Home Building Footprint & Star Courtyard -->
+            <g id="layer-building">
+              <!-- Main Chamfered Compound Footprint -->
+              <g class="zone-shape" data-zone="compound">
+                <polygon points="440,420 760,420 760,554 732,582 618,582 600,564 582,582 468,582 440,554"
+                         fill="var(--roof)" stroke="var(--line)" stroke-width="2.4" />
+                <!-- Interior walkway perimeter -->
+                <polygon points="452,456 748,456 748,548 726,570 622,570 600,548 578,570 474,570 452,548"
+                         fill="none" stroke="var(--line-soft)" stroke-width="1" stroke-dasharray="5,4" />
+              </g>
+
+              <!-- North Roof / Solar Panel Bays -->
+              <g class="zone-shape" data-zone="solar">
+                <rect x="440" y="420" width="320" height="44" fill="var(--roof-bay)" stroke="var(--line)" stroke-width="1.8" />
+                <!-- 16 Solar / Skylight roof bays -->
+                <g stroke="var(--line)" stroke-width="1.1">
+                  <line x1="460" y1="420" x2="460" y2="464" />
+                  <line x1="480" y1="420" x2="480" y2="464" />
+                  <line x1="500" y1="420" x2="500" y2="464" />
+                  <line x1="520" y1="420" x2="520" y2="464" />
+                  <line x1="540" y1="420" x2="540" y2="464" />
+                  <line x1="560" y1="420" x2="560" y2="464" />
+                  <line x1="580" y1="420" x2="580" y2="464" />
+                  <line x1="600" y1="420" x2="600" y2="464" />
+                  <line x1="620" y1="420" x2="620" y2="464" />
+                  <line x1="640" y1="420" x2="640" y2="464" />
+                  <line x1="660" y1="420" x2="660" y2="464" />
+                  <line x1="680" y1="420" x2="680" y2="464" />
+                  <line x1="700" y1="420" x2="700" y2="464" />
+                  <line x1="720" y1="420" x2="720" y2="464" />
+                  <line x1="740" y1="420" x2="740" y2="464" />
+                </g>
+              </g>
+
+              <!-- Two Inner Rectangular Courtyards & Central Brit's Star Plaza -->
+              <g class="zone-shape" data-zone="courtyard">
+                <!-- West Courtyard -->
+                <rect x="492" y="476" width="76" height="62" rx="1"
+                      fill="var(--courtyard)" stroke="var(--line)" stroke-width="2" />
+                <!-- East Courtyard -->
+                <rect x="632" y="476" width="76" height="62" rx="1"
+                      fill="var(--courtyard)" stroke="var(--line)" stroke-width="2" />
+
+                <!-- Central Star-Shaped Emblem / Plaza (Brit's Star Motif) -->
+                <polygon points="600,480 607,498 626,498 611,509 616,527 600,516 584,527 589,509 574,498 593,498"
+                         fill="var(--star-fill)" stroke="var(--star-stroke)" stroke-width="1.8" />
+                <circle cx="600" cy="505" r="4" fill="var(--star-stroke)" />
+              </g>
+            </g>
+
+            <!-- Layer: Trees & Architectural Landscaping (populated by JS) -->
+            <g id="layer-trees"></g>
+
+            <!-- Layer: Labels, Dimensions & Callouts -->
+            <g id="layer-labels" font-family="inherit" fill="var(--ink)">
+              <text x="600" y="72" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="2" opacity="0.85">
+                NORTH GROVE &amp; MEADOW
+              </text>
+              <text x="600" y="410" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="var(--muted)">
+                SOLAR / ROOF BAY WING (16 BAYS)
+              </text>
+              <text x="530" y="511" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--muted)">
+                WEST
+              </text>
+              <text x="530" y="522" text-anchor="middle" font-size="8.5" fill="var(--muted)">
+                COURTYARD
+              </text>
+              <text x="670" y="511" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--muted)">
+                EAST
+              </text>
+              <text x="670" y="522" text-anchor="middle" font-size="8.5" fill="var(--muted)">
+                COURTYARD
+              </text>
+              <text x="600" y="598" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="1.2">
+                MAIN ENTRANCE
+              </text>
+              <text x="399" y="492" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--muted)" transform="rotate(-90 399 492)">
+                WEST SERVICE / PARKING
+              </text>
+              <text x="810" y="560" text-anchor="middle" font-size="10" font-weight="700" fill="var(--garden-stroke)" transform="rotate(-76 810 560)">
+                GARDEN / FIELD PLOT
+              </text>
+              <text x="952" y="438" text-anchor="middle" font-size="10" font-weight="700" fill="var(--muted)" transform="rotate(74 952 438)">
+                PERIMETER ROAD
+              </text>
+              <text x="348" y="138" font-size="9.5" font-weight="700" fill="var(--muted)">
+                OUTBUILDINGS
+              </text>
+            </g>
+
+            <!-- Layer: Drawing Title Block, Scale Bar & Compass Rose (upright) -->
+            <g id="layer-titleblock">
+              <!-- Top-left upright Title Block -->
+              <rect x="44" y="44" width="268" height="148" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1.5" />
+              <text x="58" y="69" font-size="13" font-weight="800" letter-spacing="1.1" fill="var(--ink)">FIG. 3.1 SITE PLAN</text>
+              <line x1="58" y1="77" x2="298" y2="77" stroke="var(--line-soft)" stroke-width="1" />
+              <text x="58" y="96" font-size="11.5" font-weight="700" fill="var(--ink)">BE LIKE BRIT ORPHANAGE</text>
+              <text x="58" y="114" font-size="10.5" font-weight="600" fill="var(--muted)">GRAND GOÂVE, HAITI</text>
+              <line x1="58" y1="124" x2="298" y2="124" stroke="var(--line-soft)" stroke-width="1" stroke-dasharray="3,2" />
+              <text x="58" y="141" font-size="9.5" font-weight="700" fill="var(--accent)">BUILT BY: GESNER DESLANDES</text>
+              <text x="58" y="156" font-size="9" font-weight="600" fill="var(--ink)">Software Developer</text>
+              <text x="58" y="170" font-size="8.5" font-weight="600" fill="var(--muted)">Tel: (509)-47385663</text>
+              <text x="58" y="182" font-size="8.5" font-weight="600" fill="var(--muted)">Email: deslandes78@gmail.com</text>
+
+              <!-- Bottom-left upright Scale Bar -->
+              <g transform="translate(44, 722)">
+                <rect x="0" y="0" width="236" height="72" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1.5" />
+                <text x="14" y="21" font-size="10" font-weight="700" letter-spacing="0.8" fill="var(--muted)">GRAPHIC SCALE (FEET)</text>
+                <!-- Bar segments -->
+                <rect x="14" y="30" width="40" height="9" fill="var(--ink)" stroke="var(--ink)" stroke-width="1" />
+                <rect x="54" y="30" width="40" height="9" fill="none" stroke="var(--ink)" stroke-width="1" />
+                <rect x="94" y="30" width="40" height="9" fill="var(--ink)" stroke="var(--ink)" stroke-width="1" />
+                <rect x="134" y="30" width="40" height="9" fill="none" stroke="var(--ink)" stroke-width="1" />
+                <text x="14" y="54" font-size="9.5" font-weight="700" fill="var(--ink)">0</text>
+                <text x="54" y="54" font-size="9.5" font-weight="700" fill="var(--ink)" text-anchor="middle">20</text>
+                <text x="94" y="54" font-size="9.5" font-weight="700" fill="var(--ink)" text-anchor="middle">40</text>
+                <text x="174" y="54" font-size="9.5" font-weight="700" fill="var(--ink)" text-anchor="middle">80 FT</text>
+              </g>
+
+              <!-- Bottom-right Upright Compass Rose -->
+              <g transform="translate(1090, 726)">
+                <circle cx="0" cy="0" r="36" fill="var(--panel)" stroke="var(--line)" stroke-width="1.6" />
+                <circle cx="0" cy="0" r="28" fill="none" stroke="var(--line-soft)" stroke-width="0.9" stroke-dasharray="3,3" />
+                <polygon points="0,-24 6,-4 0,-8 -6,-4" fill="var(--accent)" stroke="var(--ink)" stroke-width="0.8" />
+                <polygon points="0,24 6,4 0,8 -6,4" fill="none" stroke="var(--ink)" stroke-width="1" />
+                <line x1="-22" y1="0" x2="22" y2="0" stroke="var(--line-soft)" stroke-width="1" />
+                <text x="0" y="-42" text-anchor="middle" font-size="11" font-weight="800" fill="var(--ink)">N</text>
+                <text x="0" y="50" text-anchor="middle" font-size="9" font-weight="700" fill="var(--muted)">S</text>
+                <text x="45" y="4" text-anchor="middle" font-size="9" font-weight="700" fill="var(--muted)">E</text>
+                <text x="-45" y="4" text-anchor="middle" font-size="9" font-weight="700" fill="var(--muted)">W</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="viewport-hint">Scroll to zoom • Drag to pan • Click any zone for details</div>
+        <div class="zoom-badge" id="zoomBadge">100%</div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="card">
+          <h2>Toggle Layers</h2>
+          <div class="layer-list">
+            <label class="layer-item"><input type="checkbox" data-layer="layer-trees" checked /> Trees &amp; Landscaping</label>
+            <label class="layer-item"><input type="checkbox" data-layer="layer-boundary" checked /> Property Boundary &amp; Road</label>
+            <label class="layer-item"><input type="checkbox" data-layer="layer-building" checked /> Building Footprint &amp; Star Courtyard</label>
+            <label class="layer-item"><input type="checkbox" data-layer="layer-driveway" checked /> Driveway &amp; Parking</label>
+            <label class="layer-item"><input type="checkbox" data-layer="layer-garden" checked /> Garden / Field Plot</label>
+            <label class="layer-item"><input type="checkbox" data-layer="layer-labels" checked /> Labels &amp; Dimensions</label>
+            <label class="layer-item"><input type="checkbox" data-layer="layer-grid" checked /> Grid &amp; Drafting Sheet</label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Site Zones &amp; Legend</h2>
+          <div class="zone-list" id="zoneList"></div>
+        </div>
+
+        <div class="card detail-box" id="detailBox">
+          <h3 id="detailTitle">Main Home Compound</h3>
+          <p id="detailDesc">Symmetrical rectangular compound with chamfered south facade and recessed central entrance notch opening toward the paved turnaround.</p>
+          <div class="detail-meta" id="detailMeta">Orientation: Upright North-Up • Source: FIG. 3.1 Site Plan</div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <strong>Built By: Gesner Deslandes</strong> — Software Developer &nbsp;|&nbsp;
+      Phone Number: (509)-47385663 &nbsp;|&nbsp;
+      Email: <a href="mailto:deslandes78@gmail.com">deslandes78@gmail.com</a>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const svgNS = "http://www.w3.org/2000/svg";
+      const treeLayer = document.getElementById("layer-trees");
+
+      // Deterministic top-down architectural tree clusters matching BLBHouse Plan2026.jpeg
+      const trees = [
+        // North Grove & Meadow clusters
+        [305, 290, 22], [338, 250, 18], [372, 225, 24], [412, 198, 20], [452, 178, 26],
+        [496, 156, 19], [534, 148, 22], [580, 158, 17], [628, 168, 23], [678, 178, 19],
+        [726, 190, 24], [768, 198, 18], [806, 212, 22], [842, 228, 20], [872, 252, 18],
+        // Mid-North scattering
+        [360, 310, 17], [420, 286, 21], [472, 265, 16], [512, 292, 20], [568, 272, 18],
+        [635, 255, 22], [690, 268, 17], [750, 285, 21], [805, 305, 19], [860, 326, 22],
+        [458, 336, 15], [542, 338, 18], [624, 334, 16], [712, 342, 19], [848, 372, 17],
+        // West Perimeter line
+        [232, 308, 16], [230, 355, 18], [234, 412, 15], [228, 468, 17], [232, 535, 15],
+        [230, 610, 19], [236, 675, 16],
+        // East Roadway buffer
+        [922, 242, 16], [945, 292, 18], [964, 348, 17], [958, 415, 20], [944, 488, 18],
+        [922, 558, 19], [898, 622, 17], [872, 682, 20], [845, 735, 16],
+        // South Boundary shrubs & trees
+        [345, 736, 15], [405, 738, 17], [468, 735, 16], [538, 730, 18], [608, 732, 15],
+        [676, 734, 18], [748, 738, 16]
+      ];
+
+      function drawTree(cx, cy, r) {
+        const g = document.createElementNS(svgNS, "g");
+
+        const outer = document.createElementNS(svgNS, "circle");
+        outer.setAttribute("cx", cx);
+        outer.setAttribute("cy", cy);
+        outer.setAttribute("r", r);
+        outer.setAttribute("fill", "var(--tree-fill)");
+        outer.setAttribute("stroke", "var(--tree-stroke)");
+        outer.setAttribute("stroke-width", "1.2");
+        outer.setAttribute("stroke-dasharray", r > 19 ? "4,2" : "none");
+        g.appendChild(outer);
+
+        // Inner foliage spokes for classic architectural sketch look
+        const spokes = 6;
+        for (let i = 0; i < spokes; i++) {
+          const ang = (Math.PI * 2 * i) / spokes + (cx % 5) * 0.2;
+          const line = document.createElementNS(svgNS, "line");
+          line.setAttribute("x1", cx + Math.cos(ang) * (r * 0.25));
+          line.setAttribute("y1", cy + Math.sin(ang) * (r * 0.25));
+          line.setAttribute("x2", cx + Math.cos(ang) * (r * 0.85));
+          line.setAttribute("y2", cy + Math.sin(ang) * (r * 0.85));
+          line.setAttribute("stroke", "var(--tree-stroke)");
+          line.setAttribute("stroke-width", "0.75");
+          line.setAttribute("opacity", "0.55");
+          g.appendChild(line);
+        }
+
+        const trunk = document.createElementNS(svgNS, "circle");
+        trunk.setAttribute("cx", cx);
+        trunk.setAttribute("cy", cy);
+        trunk.setAttribute("r", Math.max(2, r * 0.14));
+        trunk.setAttribute("fill", "var(--tree-stroke)");
+        trunk.setAttribute("opacity", "0.7");
+        g.appendChild(trunk);
+
+        treeLayer.appendChild(g);
+      }
+
+      trees.forEach(([x, y, r]) => drawTree(x, y, r));
+
+      // Interactive Zone Details
+      const zones = [
+        {
+          id: "compound",
+          name: "Main Home Compound",
+          color: "#64748b",
+          desc: "Symmetrical rectangular residential compound featuring chamfered south corners and a recessed central entrance notch opening onto the paved turnaround.",
+          meta: "Location: Center-South of Parcel • Footprint: Main Facility"
+        },
+        {
+          id: "courtyard",
+          name: "Inner Courtyards & Star Plaza",
+          color: "#d97706",
+          desc: "Two large rectangular open-air courtyards (West and East) providing natural daylight and cross-ventilation, flanking the central star-shaped emblem plaza (Brit's star motif).",
+          meta: "Feature: Signature Central Star Motif"
+        },
+        {
+          id: "solar",
+          name: "North Roof / Solar Wing",
+          color: "#2563eb",
+          desc: "Row of 16 rhythmic north-side roof bays / solar panel skylights aligned across the upper wing of the main Be Like Brit building.",
+          meta: "Wing: 16 Structural Bays • Orientation: North Edge"
+        },
+        {
+          id: "driveway",
+          name: "Entrance Driveway & Parking",
+          color: "#94a3b8",
+          desc: "Curved paved approach entering from the bottom-left boundary road, looping past a triangular landscaped traffic island to the front entrance, plus the west service/parking apron.",
+          meta: "Access: South-West Gate • Includes Service Apron"
+        },
+        {
+          id: "garden",
+          name: "East Garden / Field Plot",
+          color: "#16a34a",
+          desc: "Tilted rectangular agricultural garden, terrace, or recreational field positioned immediately east of the main building alongside the perimeter road buffer.",
+          meta: "Orientation: ~14° East Tilt • Multi-use Plot"
+        },
+        {
+          id: "northgrove",
+          name: "North Grove & Outbuildings",
+          color: "#0f766e",
+          desc: "Upper forested meadow divided from the main compound by an internal dashed zoning line, with three small support outbuildings situated near the north-west boundary.",
+          meta: "Area: Upper North Zone • 3 Outbuildings"
+        }
+      ];
+
+      const zoneListEl = document.getElementById("zoneList");
+      const detailTitle = document.getElementById("detailTitle");
+      const detailDesc = document.getElementById("detailDesc");
+      const detailMeta = document.getElementById("detailMeta");
+
+      function selectZone(id) {
+        const z = zones.find(item => item.id === id);
+        if (!z) return;
+        detailTitle.textContent = z.name;
+        detailDesc.textContent = z.desc;
+        detailMeta.textContent = z.meta;
+        document.querySelectorAll(".zone-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.zone === id);
+        });
+      }
+
+      zones.forEach((z, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "zone-btn" + (idx === 0 ? " active" : "");
+        btn.dataset.zone = z.id;
+        btn.innerHTML = `<span>${z.name}</span><span class="zone-dot" style="background:${z.color}"></span>`;
+        btn.addEventListener("click", () => selectZone(z.id));
+        zoneListEl.appendChild(btn);
+      });
+
+      document.querySelectorAll(".zone-shape").forEach(el => {
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          selectZone(el.dataset.zone);
+        });
+      });
+
+      // Layer Toggles
+      document.querySelectorAll('input[data-layer]').forEach(cb => {
+        cb.addEventListener("change", () => {
+          const target = document.getElementById(cb.dataset.layer);
+          if (target) target.classList.toggle("layer-hidden", !cb.checked);
+        });
+      });
+
+      // Theme Switcher
+      document.querySelectorAll(".theme-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.body.dataset.theme = btn.dataset.theme;
+          document.querySelectorAll(".theme-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+      });
+
+      // Zoom, Pan & Rotation Controls
+      const viewport = document.getElementById("viewport");
+      const stage = document.getElementById("sheetStage");
+      const zoomBadge = document.getElementById("zoomBadge");
+      const angleLabel = document.getElementById("angleLabel");
+
+      let scale = 1;
+      let tx = 0;
+      let ty = 0;
+      let angle = 0;
+      let isDragging = false;
+      let startX = 0;
+      let startY = 0;
+
+      function applyTransform() {
+        stage.style.transform = `translate(${tx}px, ${ty}px) scale(${scale}) rotate(${angle}deg)`;
+        zoomBadge.textContent = `${Math.round(scale * 100)}%`;
+        angleLabel.textContent = `${angle}°`;
+      }
+
+      document.getElementById("zoomInBtn").addEventListener("click", () => {
+        scale = Math.min(3.2, +(scale + 0.2).toFixed(2));
+        applyTransform();
+      });
+
+      document.getElementById("zoomOutBtn").addEventListener("click", () => {
+        scale = Math.max(0.5, +(scale - 0.2).toFixed(2));
+        applyTransform();
+      });
+
+      document.getElementById("resetViewBtn").addEventListener("click", () => {
+        scale = 1;
+        tx = 0;
+        ty = 0;
+        angle = 0;
+        applyTransform();
+      });
+
+      document.getElementById("rotateBtn").addEventListener("click", () => {
+        angle = (angle + 90) % 360;
+        applyTransform();
+      });
+
+      viewport.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.12 : -0.12;
+        scale = Math.min(3.2, Math.max(0.5, +(scale + delta).toFixed(2)));
+        applyTransform();
+      }, { passive: false });
+
+      viewport.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        startX = e.clientX - tx;
+        startY = e.clientY - ty;
+        viewport.classList.add("dragging");
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        tx = e.clientX - startX;
+        ty = e.clientY - startY;
+        applyTransform();
+      });
+
+      window.addEventListener("mouseup", () => {
+        isDragging = false;
+        viewport.classList.remove("dragging");
+      });
+    })();
+  </script>
+</body>
+</html>
